@@ -9,8 +9,22 @@ export function HomePage() {
     const [isLoading, setIsLoading] = useState(true);
     const [isProductInsertOpen, setIsProductInsertOpen] = useState(false);
 
+    // Funções para abrir e fechar o formulário de inserção de produto
     const openProductInsert = () => setIsProductInsertOpen(true);
     const closeProductInsert = () => setIsProductInsertOpen(false);
+
+    // Função para adicionar um novo produto
+    const handleAddProduct = ({ name, description, price, image }) => {
+        const newProduct = {
+            id: products.length + 1,
+            name,
+            description,
+            price,
+            image,
+        };
+
+        setProducts([...products, newProduct]);
+    }
 
     useEffect(() => {
         // Simular o carregamento dos produtos
@@ -35,7 +49,10 @@ export function HomePage() {
             <Header openProductInsert={openProductInsert} />
             <main>
                 {isProductInsertOpen ? (
-                    <ProductInsert />
+                    <ProductInsert
+                        closeProductInsert={closeProductInsert}
+                        handleAddProduct={handleAddProduct}
+                    />
                 ) : (
                     <ProductList products={products} />
                 )}
