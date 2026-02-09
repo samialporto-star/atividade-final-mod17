@@ -7,12 +7,12 @@ export function ProductInsert({ closeProductInsert, handleAddProduct }) {
     const [name, setName] = useState("");
     const [description, setDescription] = useState("");
     const [image, setImage] = useState("");
-    const [price, setPrice] = useState("");
+    const [price, setPrice] = useState(undefined);
 
     const resetForm = () => {
         setName("");
         setDescription("");
-        setPrice("");
+        setPrice(undefined);
         setImage("");
     }
 
